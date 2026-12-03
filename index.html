@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iamsuperhero</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323" rel="stylesheet">
+<style>
+:root{--bg:#0a0d1a;--panel:#121832;--line:#26305c;--red:#e62429;--blue:#2f6bff;--text:#eef1ff;--mute:#8d97c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1fb;--panel:#fff;--line:#c9d0ee;--text:#10163a;--mute:#5a638f}}
+*{box-sizing:border-box;border-radius:0!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:21px/1.25 VT323,monospace;min-height:100vh;
+background-image:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--red) 28%,transparent),transparent 55%),repeating-conic-gradient(from 0deg at 50% -10%,transparent 0 9deg,color-mix(in srgb,var(--blue) 10%,transparent) 9deg 9.4deg)}
+h1,h2,h3,.logo,label,.btn,.menu button,.chip{font-family:"Press Start 2P",monospace}
+h1{font-size:clamp(18px,5vw,32px);line-height:1.4;margin:0;font-weight:400}
+h3{font-size:12px;line-height:1.5;margin:0 0 10px;font-weight:400}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:4px solid var(--red);position:relative}
+.logo{font-size:13px}.logo b{color:var(--red);font-weight:400}
+.right{display:flex;align-items:center;gap:10px}
+.pts{border:3px solid var(--line);padding:3px 10px;font-size:20px;background:var(--panel)}
+.dots{background:var(--panel);color:var(--text);border:3px solid var(--line);width:42px;height:42px;font-size:22px;cursor:pointer;line-height:1}
+.menu{position:absolute;right:18px;top:calc(100% + 4px);background:var(--panel);border:3px solid var(--blue);box-shadow:4px 4px 0 #000;z-index:5;min-width:230px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid var(--line);color:var(--text);padding:13px 14px;font-size:10px;cursor:pointer}
+.menu button:last-child{border:0}.menu button:hover{background:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:22px 18px 60px}
+.hide{display:none!important}
+.panel{background:var(--panel);border:3px solid var(--line);box-shadow:4px 4px 0 rgba(0,0,0,.5);padding:18px;margin-top:16px}
+label{display:block;font-size:10px;line-height:1.6;margin:14px 0 5px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:3px solid var(--line);padding:9px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.btn{background:var(--red);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 16px;font-size:10px;cursor:pointer;margin-top:18px;line-height:1.4}
+.btn.alt{background:var(--blue)}.btn.wide{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.land{display:flex;flex-direction:column;gap:22px;align-items:stretch;padding-top:30px;text-align:center}
+.land .btn{padding:22px 16px;font-size:12px;margin:0}
+.mute{color:var(--mute)}.center{text-align:center}
+.drop{border:3px dashed var(--line);min-height:110px;display:grid;place-items:center;color:var(--mute);background:center/cover;cursor:pointer;text-align:center}
+.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}
+.bar{height:14px;border:2px solid #000;background:#fff7d6;margin:6px 0}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 8px,#a3171b 8px 10px)}
+.log{border-left:4px solid var(--red);padding:4px 12px;margin-top:14px}
+.log img{width:100%;max-height:120px;object-fit:cover;border:3px solid var(--line)}
+.back{background:none;border:0;color:var(--mute);font:10px "Press Start 2P",monospace;cursor:pointer;padding:6px 0}
+.avatar{width:90px;height:90px;border:4px solid var(--red);background:var(--line) center/cover;display:grid;place-items:center;font:30px "Press Start 2P",monospace;margin:0 auto}
+.banner{border:3px dashed var(--blue);padding:10px 12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--panel);color:var(--text);border:3px solid var(--line);padding:10px;font-size:9px;cursor:pointer}
+.chip.on{background:var(--blue);border-color:#000}
+.hgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}
+.hc{border:3px solid var(--line);background:var(--panel);padding:12px}
+.hc.mine{border-color:#f6d34a}.hc.taken{opacity:.65}
+.tag{display:inline-block;font:8px "Press Start 2P",monospace;padding:4px 6px;background:var(--blue);color:#fff;margin:6px 0}.tag.r{background:var(--red)}.tag.g{background:#c99a12}
+.stage{perspective:900px;display:flex;justify-content:center;margin-top:10px}
+.pk{width:340px;max-width:100%;padding:12px;background:linear-gradient(135deg,#f6d34a,#e08a1e 50%,#f6d34a);border:4px solid #000;box-shadow:8px 8px 0 #000;color:#1a1a1a;position:relative;overflow:hidden;transition:transform .15s;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pk-in{background:#fff7d6;border:3px solid #000;padding:10px}
+.pk-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font:11px "Press Start 2P",monospace;line-height:1.5}
+.pk-top small{font-size:8px;background:#000;color:#fff;padding:4px 6px;white-space:nowrap}
+.pk-art{height:210px;margin:10px 0;border:4px solid #000;background:linear-gradient(135deg,#2f6bff,#e62429);background-size:cover;background-position:center;display:grid;place-items:center;font:64px "Press Start 2P",monospace;color:#fff;text-shadow:4px 4px 0 #000}
+.pk-type{font-size:21px;border-bottom:2px dashed #000;padding-bottom:2px}
+.atk{display:flex;justify-content:space-between;gap:8px;font-size:23px;border-bottom:1px solid rgba(0,0,0,.3);padding:3px 0}
+.atk span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pk-foot{display:flex;justify-content:space-between;gap:6px;font:8px "Press Start 2P",monospace;margin-top:8px;line-height:1.5}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);background-size:250% 100%;background-position:150% 0;pointer-events:none;mix-blend-mode:overlay}
+@media (prefers-reduced-motion:no-preference){.pk::after{animation:sh 3.5s linear infinite}@keyframes sh{to{background-position:-50% 0}}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#35d49a;color:#06231a;padding:10px 16px;font-weight:700;z-index:9;border:3px solid #000;max-width:90%}
+.pk{background:linear-gradient(135deg,var(--c1,#f6d34a),var(--c2,#e08a1e) 50%,var(--c1,#f6d34a))}
+.pk-art{background-image:linear-gradient(135deg,var(--c1,#2f6bff),var(--c2,#e62429));position:relative}
+.pk-badge{position:absolute;right:6px;bottom:6px;width:64px;filter:drop-shadow(3px 3px 0 #000)}
+.pk-badge svg,.pin svg{display:block;width:100%;height:100%}
+#v-map{position:relative;height:calc(100vh - 70px);height:calc(100dvh - 70px);overflow:hidden;touch-action:none;cursor:grab}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:none;border:0;padding:0;cursor:pointer}
+.pin .ph{width:40px;height:40px;border:3px solid #000;background:center/cover;display:grid;place-items:center;font:12px "Press Start 2P",monospace;color:#fff;box-shadow:3px 3px 0 #000;overflow:hidden}
+.pin::after{content:"";display:block;margin:0 auto;border:6px solid transparent;border-top-color:#000;border-bottom:0}
+.pin.me .ph{width:52px;height:52px;border-color:var(--red)}
+@media (prefers-reduced-motion:no-preference){.pin.me .ph{animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 0 8px rgba(230,36,41,.4)}}}
+.ctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.ctl button,.fab{background:var(--panel);color:var(--text);border:3px solid #000;box-shadow:3px 3px 0 #000;width:44px;height:44px;font:16px "Press Start 2P",monospace;cursor:pointer}
+.fab{width:auto;padding:0 14px;font-size:10px}.fab.r{background:var(--red);color:#fff}
+.bot{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:8px;z-index:3;pointer-events:none}.bot>*{pointer-events:auto}
+.sheet{position:absolute;left:12px;bottom:68px;width:min(420px,calc(100% - 24px));max-height:45%;overflow:auto;background:var(--panel);border:3px solid var(--blue);box-shadow:4px 4px 0 #000;padding:12px;z-index:4}
+.off{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:11px/1.8 "Press Start 2P",monospace;color:var(--mute);text-align:center;padding:20px}
+.trk{background:var(--panel);color:var(--text);border:3px solid var(--line);padding:9px 10px;font:9px "Press Start 2P",monospace;cursor:pointer}
+.trk.on{background:#1f9d55;border-color:#000;color:#fff}
+.earth{background:none;border:3px solid var(--line);padding:10px;color:var(--text);cursor:pointer;text-align:center;font:inherit}
+.earth:hover{border-color:var(--blue)}.earth svg{width:96px;height:96px}
+.earth b{display:block;font:10px "Press Start 2P",monospace;margin:6px 0 4px}
+.htile{background:var(--panel);border:3px solid var(--line);padding:8px 4px;color:var(--text);cursor:pointer;text-align:center;font:inherit;font-size:17px;line-height:1.1}
+.htile.sel{border-color:#f6d34a}.htile:disabled{opacity:.4;cursor:not-allowed}
+.htile svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+.hg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));margin-top:12px}
+.eg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:12px}
+.news{border-left:4px solid var(--blue);padding:6px 12px;margin-top:12px}
+.emb{width:90px;margin:0 auto}.emb svg{display:block;width:100%}
+.menu{max-height:calc(100vh - 70px);overflow:auto}
+.menu button{padding:11px 12px}
+.menu .dm{color:#ffd447}
+.chat{height:300px;overflow:auto;background:var(--bg);border:3px solid var(--line);padding:8px;margin-top:10px}
+.msg{margin:5px 0;font-size:20px}.msg b{color:var(--blue)}.msg.me{text-align:right}
+.mem{display:flex;gap:6px;flex-wrap:wrap}.mm{width:30px}.mm svg{display:block;width:100%}
+/* depth, scanlines, animation */
+header{background:linear-gradient(color-mix(in srgb,var(--blue) 35%,#0a0d1a),#0a0d1a);box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.panel{box-shadow:4px 4px 0 rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.1),inset -2px -2px 0 rgba(0,0,0,.35);background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%),var(--panel)}
+.btn{box-shadow:4px 4px 0 #000,inset 3px 3px 0 rgba(255,255,255,.3),inset -3px -3px 0 rgba(0,0,0,.3)}
+.btn:active:not(:disabled){box-shadow:1px 1px 0 #000,inset 3px 3px 0 rgba(0,0,0,.3)}
+.chip,.htile,.earth{box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.1) 2px 3px)}
+@media (prefers-color-scheme:dark){body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#9db0e6,transparent),radial-gradient(1px 1px at 150px 20px,#fff,transparent);background-size:180px 120px}}
+@media (prefers-reduced-motion:no-preference){
+.btn{transition:transform .08s,filter .15s}.btn:hover:not(:disabled){filter:brightness(1.18);transform:translate(-1px,-1px)}
+.logo b{animation:bl 2.4s steps(2,end) infinite}@keyframes bl{50%{opacity:.5}}
+.pk{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{translate:0 -6px}}
+.bar i{animation:bs .8s linear infinite}@keyframes bs{to{background-position:10px 0}}
+.earth svg,.htile svg{animation:bob 3s ease-in-out infinite}.earth:nth-child(2) svg{animation-delay:-.7s}.earth:nth-child(3) svg{animation-delay:-1.4s}.htile:nth-child(odd) svg{animation-delay:-1s}
+.htile:hover:not(:disabled),.earth:hover{translate:0 -3px}
+.pin{animation:drop .5s steps(6,end) backwards}@keyframes drop{from{translate:0 -30px;opacity:0}}
+.land .btn:first-child{animation:pu 1.6s steps(2,end) infinite}@keyframes pu{50%{box-shadow:4px 4px 0 #000,0 0 0 6px rgba(230,36,41,.45)}}
+}
+.md{position:fixed;inset:0;background:rgba(5,8,28,.85);z-index:80;display:grid;place-items:center;padding:14px;overflow:auto}
+.mb{background:var(--panel);border:4px solid var(--red);box-shadow:6px 6px 0 #000;padding:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+.mb h3{color:#ffd447}.mt ul{margin:4px 0 10px;padding-left:20px}.mt li{margin:3px 0}.mt p{margin:8px 0}.mt .ok{color:#35d49a;font-weight:700;margin-bottom:0}.mt .no{color:#ff7a7a;font-weight:700;margin-bottom:0}
+/* v3: icons, themes, rewards, sos, transitions */
+.btn{color:var(--onacc,#fff)}.btn.alt{color:var(--onb,#fff)}
+.trk{position:relative;padding:8px 10px}.trk svg{display:block;width:20px;height:20px}
+.trk:not(.on)::after{content:"";position:absolute;left:5px;right:5px;top:calc(50% - 2px);height:4px;background:#ff5a5a;border:1px solid #000;transform:rotate(-40deg)}
+.ctl .sos{background:#d11a1a;color:#fff;font-size:9px}
+.em{display:flex;justify-content:space-between;align-items:center;gap:10px;border:3px solid var(--line);padding:10px;margin-top:8px;background:var(--bg)}
+.call{background:#d11a1a;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:10px 12px;font:12px "Press Start 2P",monospace;text-decoration:none;white-space:nowrap}
+.gifts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:8px}
+.gift{border:3px solid var(--line);padding:8px;text-align:center;background:var(--bg);font-size:19px;line-height:1.1}
+.gift .emb{margin-bottom:4px}.gift .btn{margin-top:6px;padding:8px 6px;font-size:8px}
+.rules h4{font:10px/1.6 "Press Start 2P",monospace;margin:14px 0 4px;color:#ffd447}.rules ul{margin:4px 0;padding-left:20px}.rules li{margin:3px 0}
+body,.panel,header{transition:background-color .5s,border-color .5s}
+::view-transition-old(root){animation:vto .2s ease-in both}
+::view-transition-new(root){animation:vti .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vto{to{opacity:0;transform:scale(.985)}}
+@keyframes vti{from{opacity:0;transform:translateY(18px) scale(.99)}}
+@media (prefers-reduced-motion:no-preference){
+html:not(.vt) main>section:not(.hide){animation:vin2 .34s cubic-bezier(.2,.8,.2,1)}@keyframes vin2{from{opacity:0;transform:translateY(14px)}}
+.menu:not(.hide){animation:mdn2 .24s cubic-bezier(.2,.8,.2,1)}@keyframes mdn2{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.mb{animation:mpop .3s cubic-bezier(.2,1.3,.4,1)}@keyframes mpop{from{opacity:0;transform:scale(.9)}}
+.md:not(.hide){animation:mfade .2s ease-out}@keyframes mfade{from{opacity:0}}
+.toast{animation:tin .28s cubic-bezier(.2,1.2,.4,1)}@keyframes tin{from{opacity:0;translate:0 16px}}
+.gift,.em{animation:vin2 .4s cubic-bezier(.2,.8,.2,1) backwards}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">i<b>am</b>superhero</div>
+<div class="right"><button class="trk on" id="snd" aria-label="Sound on or off" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15 8.5a5 5 0 010 7M17.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="right hide" id="hr"><button class="trk on" id="trk" aria-label="Tracker on or off" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></button><button class="dots" id="dots" aria-label="Menu" aria-expanded="false">&#9776;</button></div></div>
+<div class="menu hide" id="menu">
+<button data-go="map">Tracker map</button>
+<button data-go="news">Daily news</button>
+<button data-go="card">My card</button>
+<button data-go="missions">Missions</button>
+<button data-go="universe">Universe</button>
+<button data-go="team">Team chat</button>
+<button data-go="rewards">Rewards</button>
+<button data-go="rules">Rules (18+ and kids)</button>
+<button data-go="sos" style="color:#ff7a7a">Emergency numbers</button>
+<button data-go="profile">Profile</button>
+<button class="dm" data-go="d10">Demo: +10 missions</button>
+<button class="dm" data-go="d100">Demo: fill poll / quest</button>
+<button class="dm" data-go="dq">Demo: finish hero quest</button>
+<button class="dm" data-go="dr">Demo: reset progress</button>
+<button data-go="logout">Log out</button>
+</div>
+</header>
+
+<section id="v-map" class="hide">
+<canvas id="cv"></canvas><div id="pins"></div>
+<div class="off hide" id="off">Tracker is off.<br>Switch it on from the top bar to see heroes.</div>
+<div class="ctl"><button class="sos" id="sosb" aria-label="Emergency numbers">SOS</button><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">-</button></div>
+<div class="sheet hide" id="pop"></div>
+<div class="sheet hide" id="sg"></div>
+<div class="bot"><button class="fab" id="bsg">Sightings</button><button class="fab r" id="bcard">My card</button></div>
+</section>
+
+<main id="mainw">
+
+<section id="v-landing" class="land">
+<h1>Your city. Your hero.</h1>
+<button class="btn" data-go="register">Register</button>
+<p class="mute" style="margin:0">Do good in your city, fill your poll, become a hero.</p>
+<button class="btn alt" data-go="login">Already a hero</button>
+</section>
+
+<section id="v-register" class="hide">
+<button class="back" data-go="landing">&lt; Back</button>
+<div class="panel" style="margin-top:6px">
+<h3>Register</h3>
+<label for="rn">Full name</label><input id="rn" autocomplete="name">
+<label for="ru">Username</label><input id="ru" autocomplete="username" placeholder="letters, numbers, _">
+<label for="rp">Password</label><input id="rp" type="password" autocomplete="new-password" placeholder="at least 6 characters">
+<label for="rp2">Confirm password</label><input id="rp2" type="password" autocomplete="new-password">
+<div class="row"><div><label for="rco">Country</label><select id="rco"></select></div><div><label for="rci">City</label><input id="rci" autocomplete="address-level2"></div></div>
+<label for="rdob">Date of birth</label><input id="rdob" type="date"><div id="rpw" class="hide"><label><input type="checkbox" id="rpar" style="width:auto"> My parent or guardian knows I am joining</label></div><p class="mute" style="margin:6px 0 0">Some missions are for 18+ only. Under-18 heroes get kid-safe missions.</p>
+<label>Photo (optional)</label><div class="drop" id="rd" tabindex="0">Tap to add a photo</div><input type="file" id="rf" accept="image/*" class="hide">
+<button class="btn wide" id="rb">Create my hero card</button>
+</div>
+</section>
+
+<section id="v-login" class="hide">
+<button class="back" data-go="landing">&lt; Back</button>
+<div class="panel" style="margin-top:6px">
+<h3>Welcome back, hero</h3>
+<label for="lu">Username</label><input id="lu" autocomplete="username">
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+<button class="btn wide" id="lb">Log in</button>
+</div>
+</section>
+
+<section id="v-card" class="hide">
+<button class="back" data-go="map">&lt; Map</button>
+<div class="stage" id="stage"></div>
+</section>
+
+<section id="v-news" class="hide">
+<button class="back" data-go="map">&lt; Map</button>
+<div class="panel" style="margin-top:6px" id="nv"></div>
+</section>
+
+<section id="v-profile" class="hide">
+<button class="back" data-go="map">&lt; Map</button>
+<div class="panel" style="margin-top:6px">
+<h3>Profile</h3>
+<div class="avatar" id="pav"></div>
+<div class="center"><button class="btn alt" id="pph">Change photo</button></div><input type="file" id="pf" accept="image/*" class="hide">
+<label for="pn">Name</label><input id="pn">
+<div class="row"><div><label for="pco">Country</label><select id="pco"></select></div><div><label for="pci">City</label><input id="pci"></div></div>
+<label for="pw">New password (optional)</label><input id="pw" type="password" autocomplete="new-password">
+<p class="mute">Username <b id="pu"></b> cannot be changed.</p>
+<button class="btn wide" id="ps">Save changes</button>
+</div>
+</section>
+
+<section id="v-missions" class="hide">
+<button class="back" data-go="map">&lt; Map</button>
+<div class="panel" style="margin-top:6px">
+<h3>Log a mission</h3>
+<button class="back" data-go="sos">&#9888; In danger? Emergency numbers</button>
+<div id="poll"></div>
+<label for="desc">What did you do?</label><textarea id="desc" placeholder="Where, who, what happened, what you did..."></textarea>
+<div class="row"><div><label>Before photo (optional)</label><div class="drop" id="dB" tabindex="0">Add</div></div><div><label>After photo (optional)</label><div class="drop" id="dA" tabindex="0">Add</div></div></div>
+<p class="mute" style="margin:6px 0 0">Photos are deleted after 7 days. Your mission and poll progress stay.</p>
+<input type="file" id="fB" accept="image/*" class="hide"><input type="file" id="fA" accept="image/*" class="hide">
+<button class="btn wide" id="sub">Submit mission</button>
+</div>
+<div id="logs"></div>
+</section>
+
+<section id="v-universe" class="hide"><button class="back" data-go="map">&lt; Map</button><div id="uv"></div></section>
+
+<section id="v-rewards" class="hide"><button class="back" data-go="map">&lt; Map</button><div id="rv"></div></section>
+<section id="v-rules" class="hide"><button class="back" data-go="map">&lt; Map</button>
+<div class="panel rules"><h3>Rules for everyone</h3><ul><li>Safety comes first. Never risk your life for a mission.</li><li>In danger, call the emergency numbers (SOS) first.</li><li>Only log things you really did. Fake missions get removed.</li><li>No faces, home addresses or number plates in photos.</li><li>Mission photos are deleted after 7 days. Your mission and poll progress stay.</li><li>No weapons, violence or taking the law into your own hands. Report crimes to the police.</li></ul>
+<h4>Hero ID (IAS number)</h4><ul><li>Every card has a unique ID like IAS-12345. IAS means I Am Superhero. In this demo it is made from your username.</li></ul></div>
+<div class="panel rules"><h3>Heroes 18+</h3><ul><li>Missions can include helping people, community work and reporting crimes to the police.</li><li>Never chase or confront criminals. Call the police, keep your distance and stay safe.</li><li>Do not enter danger zones, fires or floods. Call the emergency services.</li><li>The public map and team chat are for 18+ heroes.</li></ul></div>
+<div class="panel rules"><h3>Heroes under 18</h3><ul><li>Only kid-safe missions count: cleaning up with gloves and an adult nearby, helping parents, being a good student, homework on time, kindness.</li><li>Tell a trusted adult about every mission.</li><li>18+ missions (crime, rescues, emergencies) do not count towards your poll.</li><li>Never share your address, school or phone number.</li><li>Your pin is hidden on the map and team chat is closed, for your safety.</li></ul></div></section>
+<section id="v-sos" class="hide"><button class="back" data-go="map">&lt; Map</button>
+<div class="panel"><h3>Emergency numbers</h3><p class="mute" style="margin:0">In danger? Call first. Do not confront anyone.</p>
+<label for="sc">Country</label><select id="sc"></select><div id="sl"></div>
+<p class="mute" style="margin-top:10px">Numbers can change. Please check them for your area. On most mobile networks 112 also connects to local emergency services.</p></div></section>
+<section id="v-team" class="hide"><button class="back" data-go="map">&lt; Map</button>
+<div class="panel" style="margin-top:6px"><h3 id="th">Team</h3><div class="mem" id="tm"></div><div class="chat" id="ch"></div>
+<div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="cin" placeholder="Message your team..." maxlength="200"><button class="btn" id="csend" style="margin:0;flex:none">Send</button></div></div></section>
+</main>
+<div class="md hide" id="md"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t,k){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600);if(k==='fan')sfx('fan');else sfx(/wrong|taken|not match|least|enter|please|already|required|nothing|no poll|first|claimed|need/i.test(t)?'err':'ok')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function rd(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};i.src=r.result};r.readAsDataURL(file)}
+let users={},claims={"Iron Man":"rohit_k","Captain America":"aman_p","Storm":"sneha_r","The Thing":"vikram_s"};
+try{users=JSON.parse(localStorage.getItem('ias2')||'{}');Object.assign(claims,JSON.parse(localStorage.getItem('ias2_c')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('ias2',JSON.stringify(users));localStorage.setItem('ias2_c',JSON.stringify(claims))}catch(e){}}
+const COUNTRIES=["India","United States","United Kingdom","Canada","Australia","Germany","France","Spain","Italy","Netherlands","Sweden","Russia","Turkey","Brazil","Argentina","Mexico","Japan","South Korea","China","Singapore","Indonesia","Philippines","Pakistan","Bangladesh","Nepal","Sri Lanka","UAE","Saudi Arabia","Egypt","Nigeria","Kenya","South Africa","Other"];
+$('rco').innerHTML=$('pco').innerHTML=COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+let me=null,tmp={rp:null,pp:null,B:null,A:null};
+
+/* ---------- heroes & universes (placeholder emblems, not official logos) ---------- */
+const E=[
+{id:'Earth-616',t:'Avengers',h:[['Iron Man','IM','#b30d12','#f2b705'],['Captain America','CA','#1f4fd8','#e62429'],['Thor','TH','#3a6fd6','#c9d1e6'],['Hulk','HK','#2f9e44','#6a3fb3'],['Black Widow','BW','#1a1a1a','#c1121f'],['Hawkeye','HE','#5b3fa0','#1a1a1a'],['Spider-Man','SM','#d71920','#1f4fd8'],['Black Panther','BP','#1c1c24','#7b3fe4'],['Doctor Strange','DS','#c1121f','#f2a900'],['Ant-Man','AM','#c1121f','#7a7a7a'],['Wasp','WA','#f2b705','#1a1a1a'],['Captain Marvel','CM','#1f4fd8','#e62429'],['Scarlet Witch','SW','#9e0b2f','#e62429'],['Vision','VI','#2f9e44','#f2b705'],['Falcon','FA','#c1121f','#6b7280'],['Winter Soldier','WT','#4b5563','#c1121f'],['War Machine','WM','#4b5563','#9ca3af'],['Star-Lord','SL','#b91c1c','#1f4fd8'],['Gamora','GA','#2f9e44','#1f4fd8'],['Drax','DX','#6b7280','#2f9e44'],['Rocket','RK','#8b5e34','#f97316'],['Groot','GR','#6b4f2a','#2f9e44'],['Shang-Chi','SC','#c1121f','#f2b705'],['Ms. Marvel','MM','#e62429','#1f4fd8']]},
+{id:'Earth-10005',t:'X-Men',h:[['Wolverine','WV','#f2b705','#1f4fd8'],['Professor X','PX','#6b7280','#f2b705'],['Storm','ST','#9ca3af','#1f4fd8'],['Cyclops','CY','#f2b705','#1f4fd8'],['Jean Grey','JG','#e62429','#f2b705'],['Beast','BS','#1f4fd8','#f2b705'],['Rogue','RG','#2f9e44','#f2b705'],['Nightcrawler','NC','#1f4fd8','#1a1a1a'],['Iceman','IC','#7dd3fc','#1f4fd8'],['Gambit','GB','#7b2cbf','#e62429'],['Colossus','CO','#9ca3af','#e62429'],['Deadpool','DP','#b30d12','#1a1a1a']]},
+{id:'Earth-121698',t:'Fantastic Four',h:[['Mr. Fantastic','MF','#1f4fd8','#e8eefc'],['Invisible Woman','IW','#1f4fd8','#7dd3fc'],['Human Torch','HT','#e8590c','#facc15'],['The Thing','TT','#c2410c','#1f4fd8']]}
+];
+const NEED={'Iron Man':200,'Captain America':200,'Thor':200,'Hulk':200,'Spider-Man':200,'Black Panther':150,'Doctor Strange':150,'Captain Marvel':150,'Wolverine':150,'Black Widow':150,'Professor X':150,'Mr. Fantastic':120,'Scarlet Witch':120,'Hawkeye':120,'Storm':120,'Cyclops':120,'Jean Grey':120,'Deadpool':120,'Star-Lord':120,'Vision':120,'The Thing':120,'Human Torch':110,'Invisible Woman':100,'Falcon':100,'Winter Soldier':100,'War Machine':100,'Ant-Man':100,'Gamora':100,'Rocket':100,'Groot':100,'Shang-Chi':100,'Beast':100,'Rogue':100,'Nightcrawler':90,'Iceman':90,'Gambit':90,'Ms. Marvel':70,'Wasp':60,'Drax':60,'Colossus':60};
+function H(n){for(const e of E)for(let i=0;i<e.h.length;i++)if(e.h[i][0]===n)return{g:e.h[i][1],c1:e.h[i][2],c2:e.h[i][3],need:NEED[n]||80}}
+function emb(g,c1,c2){return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 10v16c0 11-10 18-20 20C14 44 4 37 4 26V10Z" fill="${c1}" stroke="#000" stroke-width="3"/><path d="M24 9l14 5v12c0 8-7 13-14 15Z" fill="${c2}"/><text x="24" y="30" text-anchor="middle" font-family="Press Start 2P,monospace" font-size="${g.length>2?9:11}" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke">${g}</text></svg>`}
+function earth(k){const[o,l]=[['#1e5bd8','#35d49a'],['#c2410c','#facc15'],['#6d28d9','#38bdf8']][k];return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="${o}" stroke="#000" stroke-width="4"/><path d="M28 42l22-12 14 12-10 16-22-4Z M66 64l22-6 4 22-18 10-10-12Z M70 26l16 6-6 12-12-4Z" fill="${l}" stroke="#000" stroke-width="2"/><ellipse cx="60" cy="60" rx="58" ry="14" fill="none" stroke="#fff" stroke-width="2" opacity=".5" transform="rotate(-20 60 60)"/></svg>`}
+function themeOf(u){if(!u.badge)return null;const x=H(u.badge);return x||{g:u.badge.slice(0,2).toUpperCase(),c1:'#7b2cbf',c2:'#f6d34a'}}
+
+/* ---------- map data ---------- */
+const SEEDS=[["rohit_k","Rohit K","Mumbai","India","2h ago","cleared garbage from a beach"],["aman_p","Aman P","Delhi","India","3h ago","walked an elderly man safely home"],["sneha_r","Sneha R","Pune","India","5h ago","organised a blood donation camp"],["vikram_s","Vikram S","Bengaluru","India","1d ago","stopped a chain snatching"],["maya_l","Maya L","London","United Kingdom","4h ago","fed 30 people at a shelter"],["kenji_t","Kenji T","Tokyo","Japan","6h ago","returned a lost wallet"],["lucas_g","Lucas G","Sao Paulo","Brazil","8h ago","planted 20 trees in the park"],["amira_h","Amira H","Cairo","Egypt","1d ago","tutored kids for free"],["jake_m","Jake M","New York","United States","2h ago","helped catch a bike thief"],["zoe_c","Zoe C","Sydney","Australia","9h ago","rescued a stray dog from traffic"],["omar_d","Omar D","Dubai","UAE","11h ago","repaired a neighbour's broken stairs"],["lena_b","Lena B","Berlin","Germany","7h ago","cleaned plastic from the canal"],["tunde_o","Tunde O","Lagos","Nigeria","12h ago","helped after a minor road accident"],["sofia_r","Sofia R","Mexico City","Mexico","3h ago","cleaned a community wall"]];
+const CITY={"mumbai":[72.88,19.07],"delhi":[77.2,28.6],"pune":[73.85,18.5],"bengaluru":[77.6,12.97],"hyderabad":[78.5,17.4],"kolkata":[88.36,22.57],"chennai":[80.27,13.08],"jaipur":[75.8,26.9],"new york":[-74,40.7],"los angeles":[-118.2,34],"london":[-.12,51.5],"paris":[2.35,48.85],"berlin":[13.4,52.5],"tokyo":[139.7,35.7],"sydney":[151.2,-33.9],"toronto":[-79.4,43.7],"dubai":[55.3,25.2],"singapore":[103.8,1.35],"sao paulo":[-46.6,-23.5],"mexico city":[-99.1,19.4],"cairo":[31.2,30],"lagos":[3.4,6.5],"nairobi":[36.8,-1.3],"karachi":[67,24.9],"dhaka":[90.4,23.8],"kathmandu":[85.3,27.7],"colombo":[79.86,6.93],"istanbul":[29,41],"moscow":[37.6,55.75],"seoul":[127,37.5],"jakarta":[106.8,-6.2],"manila":[121,14.6],"johannesburg":[28,-26.2],"madrid":[-3.7,40.4],"rome":[12.5,41.9]};
+const CTRY={"India":[78,22],"United States":[-98,39],"United Kingdom":[-2,54],"Canada":[-100,58],"Australia":[134,-25],"Germany":[10,51],"France":[2,46],"Spain":[-4,40],"Italy":[12,42],"Netherlands":[5,52],"Sweden":[16,62],"Russia":[60,58],"Turkey":[35,39],"Brazil":[-52,-10],"Argentina":[-64,-34],"Mexico":[-102,23],"Japan":[138,37],"South Korea":[128,36],"China":[104,35],"Singapore":[104,1.3],"Indonesia":[113,-2],"Philippines":[122,12],"Pakistan":[70,30],"Bangladesh":[90,24],"Nepal":[84,28],"Sri Lanka":[81,7.8],"UAE":[54,24],"Saudi Arabia":[45,24],"Egypt":[30,27],"Nigeria":[8,9],"Kenya":[38,0],"South Africa":[24,-29]};
+const P=[[[-168,66],[-140,70],[-110,72],[-80,73],[-62,60],[-55,50],[-67,44],[-76,35],[-81,25],[-97,26],[-97,18],[-88,15],[-80,8],[-92,14],[-105,20],[-117,32],[-124,40],[-125,49],[-135,58],[-150,60],[-165,60]],[[-55,60],[-45,60],[-20,70],[-20,82],[-60,82],[-70,76]],[[-80,8],[-60,10],[-50,0],[-35,-6],[-40,-22],[-48,-28],[-58,-38],[-65,-42],[-68,-52],[-74,-50],[-72,-30],[-70,-18],[-81,-5]],[[-10,36],[-9,43],[-2,48],[5,52],[10,57],[5,62],[15,70],[30,70],[40,66],[40,55],[30,46],[28,41],[22,37],[12,38],[3,40]],[[-17,21],[-10,35],[10,37],[32,31],[43,12],[51,12],[40,-5],[40,-15],[33,-26],[20,-35],[12,-18],[9,-1],[-8,5],[-17,14]],[[40,66],[60,72],[100,77],[140,72],[170,68],[160,55],[142,45],[130,35],[122,30],[120,22],[108,18],[105,9],[100,3],[98,15],[90,22],[80,8],[73,18],[67,25],[57,25],[50,30],[36,35],[28,41],[40,55]],[[95,5],[105,-6],[120,-9],[140,-8],[140,-2],[120,2],[108,2]],[[114,-22],[130,-12],[142,-11],[153,-26],[147,-38],[135,-35],[115,-34]],[[-6,50],[2,51],[0,58],[-6,58]],[[130,32],[140,36],[142,44],[138,40]]];
+const LAND=[];
+function inP(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+for(let la=-56;la<=84;la+=2)for(let lo=-180;lo<180;lo+=2)if(P.some(p=>inP(lo,la,p)))LAND.push(lo,la);
+const V={cx:20,cy:20,s:0};
+function hue(u){let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;return h%360}
+function geo(p){const k=p.city.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();let h=0;for(const c of p.u)h=(h*31+c.charCodeAt(0))>>>0;const a=(h%1000)/1000-.5,b=((h>>>10)%1000)/1000-.5;
+ if(CITY[k])return[CITY[k][0]+a*.8,CITY[k][1]+b*.6];const c=CTRY[p.country]||[0,20];return[c[0]+a*8,c[1]+b*6]}
+function people(){
+ const a=SEEDS.map(s=>({u:s[0],n:s[1],city:s[2],country:s[3],photo:null,badge:Object.keys(claims).find(h=>claims[h]===s[0])||null}));
+ Object.values(users).filter(u=>!isMinor(u)||(me&&u.u===me.u)).forEach(u=>a.push({u:u.u,n:u.n,city:u.city,country:u.country,photo:u.photo,badge:u.badge,me:me&&u.u===me.u}));return a}
+function pinIn(p){if(p.badge){const x=H(p.badge)||{g:p.badge.slice(0,2).toUpperCase(),c1:'#7b2cbf',c2:'#f6d34a'};return emb(x.g,x.c1,x.c2)}return p.photo?'':esc(p.n[0].toUpperCase())}
+function pins(){
+ const L=$('pins');L.innerHTML='';const on=me&&me.tracker!==false;$('off').classList.toggle('hide',!!on);if(!on)return;
+ people().forEach(p=>{const[lo,la]=geo(p),b=document.createElement('button');b.className='pin'+(p.me?' me':'');b.dataset.lo=lo;b.dataset.la=la;b.setAttribute('aria-label',p.n+' ('+p.city+')');
+  b.innerHTML=`<div class="ph" style="${p.photo&&!p.badge?`background-image:url(${p.photo})`:`background-color:hsl(${hue(p.u)},60%,42%)`}">${pinIn(p)}</div>`;
+  b.onclick=e=>{e.stopPropagation();pop(p)};L.appendChild(b)});
+ draw()}
+function pop(p){sfx('pin');
+ const s=$('pop');$('sg').classList.add('hide');s.classList.remove('hide');
+ s.innerHTML=`<b>${esc(p.n)}</b> <span class="mute">@${esc(p.u)}</span><div>${esc(p.badge||'City hero')}</div><div class="mute">${esc(p.city)}, ${esc(p.country)}</div>${p.me?'<button class="btn" id="oc" style="margin-top:8px">Open my card</button>':''}<button class="back" id="xc">Close</button>`;
+ $('xc').onclick=()=>s.classList.add('hide');if(p.me)$('oc').onclick=()=>go('card')}
+function sightings(){
+ const mine=me?me.logs.slice(0,3).map(l=>`<div class="news"><b>@${esc(me.u)}</b> · ${esc(me.city)}<br>${esc(l.d)}<div class="mute">just now</div></div>`).join(''):'';
+ $('sg').innerHTML='<h3>Latest sightings</h3>'+mine+SEEDS.slice(0,6).map(s=>`<div class="news"><b>@${s[0]}</b> · ${s[2]}<br>${esc(s[5])}<div class="mute">${s[4]}</div></div>`).join('')}
+function draw(){
+ const m=$('v-map');if(m.classList.contains('hide'))return;
+ const cw=m.clientWidth,ch=m.clientHeight,c=$('cv');if(!cw)return;
+ if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
+ V.s=Math.min(10,Math.max(Math.max(cw/360,ch/150),V.s));
+ const hw=cw/2/V.s,hh=ch/2/V.s;V.cx=Math.max(-180+hw,Math.min(180-hw,V.cx));V.cy=Math.max(-65+hh,Math.min(85-hh,V.cy));
+ const g=c.getContext('2d'),cs=getComputedStyle(document.documentElement);
+ g.fillStyle=cs.getPropertyValue('--bg').trim();g.fillRect(0,0,cw,ch);
+ g.fillStyle=cs.getPropertyValue('--line').trim();
+ const d=Math.max(2,V.s*1.4);
+ for(let i=0;i<LAND.length;i+=2){const x=cw/2+(LAND[i]-V.cx)*V.s-d/2,y=ch/2-(LAND[i+1]-V.cy)*V.s-d/2;if(x>-d&&x<cw&&y>-d&&y<ch)g.fillRect(x,y,d,d)}
+ document.querySelectorAll('.pin').forEach(b=>{b.style.left=(cw/2+(b.dataset.lo-V.cx)*V.s)+'px';b.style.top=(ch/2-(b.dataset.la-V.cy)*V.s)+'px'})}
+const mp=$('v-map'),PT=new Map();let pd=0,pm=null;
+function mid(){const a=[...PT.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1}}
+mp.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl,.pin,.sheet,.bot'))return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});mp.setPointerCapture(e.pointerId);mp.style.cursor='grabbing';if(PT.size===2){pm=mid();pd=pm.d}});
+mp.addEventListener('pointermove',e=>{
+ const o=PT.get(e.pointerId);if(!o)return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(PT.size===2){const m=mid(),r=mp.getBoundingClientRect(),lo=V.cx+(pm.x-r.left-r.width/2)/V.s,la=V.cy-(pm.y-r.top-r.height/2)/V.s;
+  V.s*=m.d/pd;V.cx=lo-(m.x-r.left-r.width/2)/V.s;V.cy=la+(m.y-r.top-r.height/2)/V.s;pd=m.d;pm=m;draw()}
+ else if(PT.size===1){V.cx-=(e.clientX-o.x)/V.s;V.cy+=(e.clientY-o.y)/V.s;draw()}});
+['pointerup','pointercancel'].forEach(t=>mp.addEventListener(t,e=>{PT.delete(e.pointerId);if(PT.size<2)pd=0;if(!PT.size)mp.style.cursor='grab'}));
+mp.addEventListener('wheel',e=>{e.preventDefault();V.s*=Math.exp(-e.deltaY*.0015);draw()},{passive:false});
+$('zi').onclick=()=>{V.s*=1.4;draw()};$('zo').onclick=()=>{V.s/=1.4;draw()};
+$('bsg').onclick=()=>{$('pop').classList.add('hide');$('sg').classList.toggle('hide')};$('bcard').onclick=()=>go('card');
+window.addEventListener('resize',draw);
+
+/* ---------- auth ---------- */
+function pick(d,f,fn){d.onclick=()=>f.click();d.onkeydown=e=>{if(e.key==='Enter')f.click()};f.onchange=()=>{if(f.files[0])rd(f.files[0],v=>{fn(v);d.style.backgroundImage='url('+v+')';d.textContent=''})}}
+pick($('rd'),$('rf'),v=>tmp.rp=v);pick($('dB'),$('fB'),v=>tmp.B=v);pick($('dA'),$('fA'),v=>tmp.A=v);
+$('rb').onclick=()=>{
+ const n=$('rn').value.trim(),u=$('ru').value.trim().toLowerCase(),p=$('rp').value,ci=$('rci').value.trim();
+ if(!n||!u||!ci){toast('Enter your name, username and city');return}
+ if(!/^[a-z0-9_]{3,20}$/.test(u)){toast('Username: 3-20 letters, numbers or _');return}
+ if(p.length<6){toast('Password needs at least 6 characters');return}
+ if(p!==$('rp2').value){toast('Passwords do not match');return}
+ const dob=$('rdob').value,ag=ageOf(dob);
+ if(ag===null||ag<0){toast('Enter your date of birth');return}
+ if(ag<13){toast('You must be 13 or older. Ask a parent to help.');return}
+ if(ag<18&&!$('rpar').checked){toast('Please confirm your parent or guardian knows');return}
+ if(users[u]||SEEDS.some(s=>s[0]===u)){toast('That username is taken');return}
+ users[u]={u,n,dob,ack:false,pw:p,country:$('rco').value,city:ci,photo:tmp.rp,phase:'base',prog:0,need:100,hero:null,uni:null,badge:null,own:false,logs:[],tracker:true};save();me=users[u];go('map');toast('Your hero card is ready!')
+};
+$('lb').onclick=()=>{const a=users[$('lu').value.trim().toLowerCase()];if(!a||a.pw!==$('lp').value){toast('Wrong username or password');return}me=a;go('map')};
+
+/* ---------- navigation ---------- */
+const VW=['landing','register','login','map','news','card','profile','missions','universe','team','rewards','rules','sos'];
+function go(v){const run=()=>go_(v);if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('vt');try{document.startViewTransition(run)}catch(e){run()}}else run()}
+function go_(v){
+ if(!me&&!['landing','register','login'].includes(v))v='landing';
+ cur=v;VW.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+ $('mainw').classList.toggle('hide',v==='map');
+ $('hr').classList.toggle('hide',!me);$('menu').classList.add('hide');$('dots').setAttribute('aria-expanded','false');
+ if(me)updTrk();
+ applyTheme();
+ if(v==='map'){$('pop').classList.add('hide');$('sg').classList.add('hide');sightings();requestAnimationFrame(pins)}
+ if(v==='team')team();if(v==='rewards')rewards();if(v==='sos'){$('sc').value=me.country;sos()}if(me&&!me.dob)askDob();else if(v==='missions'&&me)missionNotice();if(v==='card')card();if(v==='news')news();if(v==='profile')prof();if(v==='missions')mis();if(v==='universe')uni();
+ window.scrollTo(0,0)}
+function updTrk(){const on=me.tracker!==false;$('trk').classList.toggle('on',on);$('trk').setAttribute('aria-pressed',on)}
+function trk(){if(!me)return;me.tracker=me.tracker===false;save();updTrk();if(!$('v-map').classList.contains('hide'))pins();toast('Tracker '+(me.tracker?'on':'off'))}
+$('trk').onclick=trk;
+
+/* ---------- card ---------- */
+function hid(s){let a=7;for(const c of s)a=(a*31+c.charCodeAt(0))>>>0;return 'IAS-'+String(a%100000).padStart(5,'0')}
+function pct(u){return u.phase==='hero'?100:u.phase==='base'?u.prog:u.phase==='quest'?u.prog/u.need*100:0}
+function card(){
+ const u=me,x=themeOf({badge:u.badge&&(u.theme||u.badge)});
+ $('stage').innerHTML=`<div class="pk" id="pk" style="${x?`--c1:${x.c1};--c2:${x.c2}`:''}"><div class="pk-in"><div class="pk-top"><span>${esc(u.n)}</span><small>${u.phase==='hero'?'HERO':'POLL'}</small></div>
+ <div class="pk-art" style="${u.photo?`background-image:url(${u.photo})`:''}">${u.photo?'':esc(u.n[0].toUpperCase())}${x?`<span class="pk-badge">${emb(x.g,x.c1,x.c2)}</span>`:''}</div>
+ <div class="pk-type">${esc(u.badge||'City hero')}</div><div class="pk-type" style="font-size:18px">${esc(u.city)}, ${esc(u.country)}</div>
+ <div style="margin:6px 0">${u.logs.slice(0,2).map(l=>`<div class="atk"><span>${esc(l.d)}</span></div>`).join('')||'<div class="atk"><span>First mission awaits</span></div>'}</div>
+ <div class="bar"><i style="width:${Math.min(100,pct(u))}%"></i></div>
+ <div class="pk-foot"><span>${hid(u.u)}</span><span>@${esc(u.u)}</span></div></div></div>`;
+ const k=$('pk');
+ k.onpointermove=e=>{const r=k.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;k.style.transform=`rotateY(${a*14}deg) rotateX(${-b*14}deg)`};
+ k.onpointerleave=()=>k.style.transform=''}
+
+/* ---------- news ---------- */
+function demoNews(c){
+ const T=[["Local",`Volunteers clean up parks across ${c}`],["Safety",`${c}: new road-safety drive starts this week`],["Community",`Free health camps planned in several ${c} cities`],["Events",`Hero fan meetups announced across ${c}`],["Heroes",`Neighbours in ${c} praise a quick rescue by a local volunteer`],["Weather",`Clear skies expected across most of ${c} today`]];
+ const r=Math.floor(Date.now()/864e5)%T.length;return T.slice(r).concat(T.slice(0,r)).slice(0,5).map(t=>({title:t[1],source:t[0]+' (demo)',url:'',date:''}))}
+function news(){
+ const c=me.country,slug=c.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+ $('nv').innerHTML=`<h3>Daily news</h3><p class="mute" style="margin-top:0">${esc(c)} · ${new Date().toDateString()}</p><div id="nl" class="mute">Loading...</div>`;
+ const show=(items,up)=>{$('nl').classList.remove('mute');$('nl').innerHTML=items.map(i=>`<div class="news"><div>${i.url&&/^https?:\/\//.test(i.url)?`<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(i.title)}</a>`:esc(i.title)}</div><div class="mute">${esc(i.source||'')}${i.date?' · '+esc(i.date):''}</div></div>`).join('')+`<p class="mute">${up?'Updated '+esc(up)+'. Headlines refresh once a day.':'Demo headlines. Live headlines load from news/'+slug+'.json, refreshed once a day.'}</p>`};
+ fetch('news/'+slug+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j.items||!j.items.length)throw 0;show(j.items.slice(0,5),j.updated)}).catch(()=>show(demoNews(c),null))}
+/* ---------- profile ---------- */
+function prof(){
+ const u=me;$('pn').value=u.n;$('pco').value=u.country;$('pci').value=u.city;$('pw').value='';$('pu').textContent='@'+u.u;
+ $('pav').style.backgroundImage=u.photo?`url(${u.photo})`:'';$('pav').textContent=u.photo?'':u.n[0].toUpperCase();tmp.pp=u.photo}
+$('pph').onclick=()=>$('pf').click();
+$('pf').onchange=()=>{const f=$('pf').files[0];if(f)rd(f,v=>{tmp.pp=v;$('pav').style.backgroundImage=`url(${v})`;$('pav').textContent=''})};
+$('ps').onclick=()=>{
+ const n=$('pn').value.trim(),c=$('pci').value.trim();if(!n||!c){toast('Name and city are required');return}
+ if($('pw').value&&$('pw').value.length<6){toast('Password needs at least 6 characters');return}
+ me.n=n;me.city=c;me.country=$('pco').value;me.photo=tmp.pp;if($('pw').value)me.pw=$('pw').value;save();go('map');toast('Profile saved')};
+
+/* ---------- missions & poll ---------- */
+let cur='landing';
+function adv(){
+ let r='';
+ if(me.phase==='base'&&me.prog>=100){me.phase='pick';me.prog=0;r='pick';toast('Poll complete! Pick your universe.','fan');burst()}
+ else if(me.phase==='quest'&&me.prog>=me.need){
+  if(!me.own&&claims[me.hero]&&claims[me.hero]!==me.u){toast(me.hero+' was claimed by someone else. Pick another hero.');me.phase='pick';me.hero=null;me.prog=0;r='pick'}
+  else{if(!me.own)claims[me.hero]=me.u;me.badge=me.hero;me.gifts=[me.badge];me.theme=null;me.extra=0;me.opened=0;me.phase='hero';r='badge';toast('Badge earned: '+me.badge+'! Team chat is open.','fan');burst()}}
+ save();return r}
+function after(r,fallback){if(r==='badge')go('team');else if(r==='pick')go('universe');else if(fallback)fallback()}
+function mis(){purgePhotos();
+ const n=me.phase==='base'?100:me.phase==='quest'?me.need:0,l=me.logs[0];
+ $('poll').innerHTML=n?`<div class="bar"><i style="width:${Math.min(100,me.prog/n*100)}%"></i></div><div class="mute">${me.phase==='base'?'City hero poll':'Quest: '+esc(me.hero)}: ${me.prog} / ${n} missions</div>`:`<div class="mute">${me.phase==='pick'?'Poll complete. Pick your universe and hero.':'Badge earned. Extra missions still go on your story.'}</div>`;
+ $('logs').innerHTML=me.logs.map(l=>`<div class="log"><div>${esc(l.d)}</div>${l.x?'<div class="mute">Photos expired after 7 days</div>':''}${l.b||l.a?`<div class="row" style="margin-top:6px">${l.b?`<img src="${l.b}" alt="Before">`:''}${l.a?`<img src="${l.a}" alt="After">`:''}</div>`:''}</div>`).join('')}
+$('sub').onclick=()=>{
+ const d=$('desc').value.trim();
+ if(d.length<20){toast('Please describe what you did (at least 20 characters)');return}
+ if(me.logs.some(l=>l.d.toLowerCase()===d.toLowerCase())){toast('You already logged this mission');return}
+ if(isMinor(me)){
+  if(ADULT_RE.test(d)){modal('This mission is 18+','<p>This sounds like an 18+ mission (crime, danger or an emergency). It does not count towards your poll.</p><p>Stay safe. Tell a trusted adult, and call the police if someone is in danger. Do not handle it yourself.</p><p>Kid-safe missions that count: cleaning up, helping your family, being a good student, finishing homework on time.</p>','OK');return}
+  if(!KID_RE.test(d)){toast('Please describe a kid-friendly mission: cleaning, helping family, school or homework.');return}}
+ me.logs.unshift({d,b:tmp.B,a:tmp.A,t:Date.now()});if(me.phase==='base'||me.phase==='quest')me.prog++;else if(me.phase==='hero')me.extra=(me.extra||0)+1;
+ tmp.B=tmp.A=null;$('desc').value='';['dB','dA'].forEach(i=>{$(i).style.backgroundImage='';$(i).textContent='Add'});
+ const r=adv();after(r,()=>{mis();toast('Mission logged')})};
+
+/* ---------- universe ---------- */
+let selE=null;
+function release(){for(const k in claims)if(claims[k]===me.u)delete claims[k]}
+function startQuest(name,uid,need,own){Object.assign(me,{phase:'quest',hero:name,uni:uid,need,prog:0,own});save();selE=null;go('missions');toast('Quest started: '+name)}
+function uni(){
+ const u=me;let h='';
+ if(u.phase==='base')h=`<div class="panel"><h3>Universe locked</h3><p class="mute" style="margin:0 0 8px">Fill your poll with 100 missions. Then the multiverse opens and the poll resets.</p><div class="bar"><i style="width:${u.prog}%"></i></div><p style="margin:6px 0">${u.prog} / 100 missions</p><button class="btn alt wide" id="dm">Demo: jump to 100 missions</button></div>`;
+ else if(u.phase==='pick'){
+  if(selE===null)h=`<div class="panel"><h3>Choose your universe</h3><div class="eg">`+E.map((e,i)=>`<button class="earth" data-e="${i}">${earth(i)}<b>${e.id}</b><span class="mute">${e.t} · ${e.h.length}</span></button>`).join('')+`<button class="earth" data-e="own"><div class="emb" style="width:64px">${emb('YOU','#7b2cbf','#f6d34a')}</div><b>Own identity</b><span class="mute">Be yourself</span></button></div></div>`;
+  else if(selE==='own')h=`<div class="panel"><button class="back" id="be">&lt; Universes</button><h3>Own identity</h3><p class="mute" style="margin:0">No existing hero. Finish 50 missions to earn your own badge.</p><label for="al">Your hero name</label><input id="al" maxlength="24"><button class="btn wide" id="ow">Start quest</button></div>`;
+  else{const e=E[selE];h=`<div class="panel"><button class="back" id="be">&lt; Universes</button><h3>${e.id} · ${e.t}</h3><p class="mute" style="margin:0">Tap a hero to start the quest. The number is the missions needed.</p><div class="hg">`+e.h.map(x=>{const o=claims[x[0]];return `<button class="htile" data-h="${esc(x[0])}" ${o?'disabled':''}>${emb(x[1],x[2],x[3])}${esc(x[0])}<br><span class="mute">${o?'taken':H(x[0]).need}</span></button>`}).join('')+`</div></div>`}}
+ else if(u.phase==='quest'){const x=themeOf({badge:u.hero});h=`<div class="panel center"><div class="emb" style="width:64px">${emb(x.g,x.c1,x.c2)}</div><h3 style="margin-top:8px">${esc(u.hero)} quest</h3><div class="bar"><i style="width:${u.prog/u.need*100}%"></i></div><p style="margin:6px 0">${u.prog} / ${u.need} missions</p><button class="btn wide" id="gm">Go to missions</button><button class="btn alt wide" id="dq">Demo: finish quest</button><button class="btn wide" id="chg" style="background:#444">Change hero</button></div>`}
+ else{const x=themeOf(u);h=`<div class="panel center"><div class="emb" style="width:80px">${emb(x.g,x.c1,x.c2)}</div><h3 style="margin-top:8px">You are ${esc(u.badge)}</h3><p class="mute" style="margin:0">Your card now carries this badge and theme.</p><button class="btn wide" id="gt">Open team chat</button></div>`}
+ $('uv').innerHTML=h;const q=s=>$('uv').querySelectorAll(s);
+ if($('dm'))$('dm').onclick=()=>demo('d100');
+ if($('dq'))$('dq').onclick=()=>demo('dq');
+ if($('gm'))$('gm').onclick=()=>go('missions');
+ if($('gt'))$('gt').onclick=()=>go('team');
+ q('[data-e]').forEach(b=>b.onclick=()=>{selE=b.dataset.e==='own'?'own':+b.dataset.e;uni()});
+ if($('be'))$('be').onclick=()=>{selE=null;uni()};
+ q('[data-h]').forEach(b=>b.onclick=()=>{const n=b.dataset.h;startQuest(n,E[selE].id,H(n).need,false)});
+ if($('ow'))$('ow').onclick=()=>{const a=$('al').value.trim();if(!a){toast('Enter a hero name');return}startQuest(a,'Own identity',50,true)};
+ if($('chg'))$('chg').onclick=()=>{Object.assign(me,{phase:'pick',hero:null,prog:0});save();uni()}}
+
+/* ---------- team chat ---------- */
+let chat={};try{chat=JSON.parse(localStorage.getItem('ias2_chat')||'{}')}catch(e){}
+function saveChat(){try{localStorage.setItem('ias2_chat',JSON.stringify(chat))}catch(e){}}
+function members(){
+ const r=me.uni||'Own identity',o=[];
+ if(r==='Own identity'){Object.values(users).filter(u=>u.own&&u.badge&&!isMinor(u)).forEach(u=>o.push([u.u,u.badge,u.badge.slice(0,2).toUpperCase(),'#7b2cbf','#f6d34a']));return o}
+ const e=E.find(e=>e.id===r);if(e)e.h.forEach(h=>{if(claims[h[0]]&&!isMinor(users[claims[h[0]]]))o.push([claims[h[0]],h[0],h[1],h[2],h[3]])});return o}
+function team(){
+ const on=me.badge&&me.phase==='hero'&&!isMinor(me);
+ $('cin').disabled=$('csend').disabled=!on;
+ if(!on){$('th').textContent='Team chat locked';$('tm').innerHTML='';$('ch').innerHTML='<div class="mute">'+(isMinor(me)?'Team chat is for 18+ for now. Your safety comes first.':'Earn a hero badge to join your universe team.')+'</div>';return}
+ const r=me.uni||'Own identity',m=members();
+ if(!chat[r])chat[r]=m.filter(x=>x[0]!==me.u).slice(0,3).map((x,i)=>({u:x[0],t:['Assemble!','Welcome to the team, new hero.','The city is safer today. Nice work.'][i%3]}));
+ $('th').textContent=r+' team · '+m.length+(m.length===1?' hero':' heroes');
+ $('tm').innerHTML=m.map(x=>`<span class="mm" title="@${esc(x[0])} · ${esc(x[1])}">${emb(x[2],x[3],x[4])}</span>`).join('');
+ if(!chat[r].length)chat[r].push({u:'system',t:'You are the first hero here. Others will join as they earn badges.'});
+ $('ch').innerHTML=chat[r].map(x=>`<div class="msg ${x.u===me.u?'me':''}"><b>@${esc(x.u)}</b> ${esc(x.t)}</div>`).join('');$('ch').scrollTop=1e6}
+function sendChat(){
+ const t=$('cin').value.trim();if(!t||!me.badge||isMinor(me))return;
+ const r=me.uni||'Own identity';chat[r]=chat[r]||[];chat[r].push({u:me.u,t});$('cin').value='';
+ const o=members().filter(x=>x[0]!==me.u);
+ if(o.length)setTimeout(()=>{const p=o[Math.floor(Math.random()*o.length)],R=['On it!','Good job.','Let us take the next mission together.','Copy that.'];chat[r].push({u:p[0],t:R[Math.floor(Math.random()*R.length)]});saveChat();if(cur==='team')team()},900);
+ saveChat();team()}
+$('csend').onclick=sendChat;$('cin').onkeydown=e=>{if(e.key==='Enter')sendChat()};
+
+/* ---------- demo tools ---------- */
+function demo(k){
+ let r='';
+ if(k==='d10'&&me.phase==='hero'){me.extra=(me.extra||0)+10;save();toast('+10 extra missions: crates unlocked');go(cur);return}
+ if(k==='d10'||k==='d100'){
+  if(me.phase!=='base'&&me.phase!=='quest'){toast('No poll to fill right now');return}
+  me.prog=k==='d100'?(me.phase==='base'?100:me.need):me.prog+10;r=adv()}
+ else if(k==='dq'){if(me.phase!=='quest'){toast('Start a hero quest first');return}me.prog=me.need;r=adv()}
+ else if(k==='dr'){release();Object.assign(me,{phase:'base',prog:0,need:100,hero:null,uni:null,badge:null,own:false,gifts:null,theme:null,extra:0,opened:0});save();selE=null;toast('Progress reset');go('map');return}
+ after(r,()=>{save();toast('+10 demo missions');go(cur)})}
+
+/* ---------- menu ---------- */
+$('dots').onclick=e=>{e.stopPropagation();const m=$('menu');m.classList.toggle('hide');$('dots').setAttribute('aria-expanded',!m.classList.contains('hide'))};
+document.addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').classList.add('hide')});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ const g=b.dataset.go;
+ if(g==='logout'){me=null;go('landing');return}
+ if(g==='trk'){$('menu').classList.add('hide');trk();return}
+  if(['d10','d100','dq','dr'].includes(g)){$('menu').classList.add('hide');demo(g);return}
+ go(g)});
+
+
+/* ---------- age gate & safety ---------- */
+function ageOf(d){if(!d)return null;const b=new Date(d);if(isNaN(b))return null;const t=new Date();let a=t.getFullYear()-b.getFullYear();const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a}
+function isMinor(u){const a=ageOf(u&&u.dob);return a!==null&&a<18}
+const ADULT_RE=/(criminal|thief|thieves|robber|robbery|crime|arrest|caught a|catch|chase|fight|kidnap|assault|attack|weapon|knife|gun|drug|fire|accident|rescue|drown|emergency|stranger|night|violence|snatch|chor|chori|pakda|pakad|ladai|hamla|aag|goonda|badmash)/i;
+const KID_RE=/(clean|litter|garbage|trash|waste|kachra|safai|sweep|recycle|plant|tree|paudh|homework|study|studied|padhai|school|teacher|class|mom|dad|mummy|papa|mother|father|parent|grand|dada|dadi|nana|nani|sister|brother|family|home|ghar|kitchen|dish|laundry|room|tidy|bed|share|donat|book|toy|pet|dog|cat|bird|help|madad|kind|polite|sorry|friend)/i;
+function modal(t,h,b,cb){const m=$('md');m.innerHTML=`<div class="mb" role="dialog" aria-modal="true"><h3>${t}</h3><div class="mt">${h}</div><button class="btn wide" id="mok">${b}</button></div>`;m.classList.remove('hide');$('mok').onclick=()=>{m.classList.add('hide');if(cb)cb()};$('mok').focus()}
+function missionNotice(){
+ if(isMinor(me))modal('Hero rules for under 18',`<p class="ok">DO</p><ul><li>Clean up litter with gloves, with an adult nearby.</li><li>Help your parents at home: dishes, tidying, small chores.</li><li>Be a good student: finish homework on time, be kind to classmates.</li><li>Tell a trusted adult about every mission.</li><li>Take photos of the place, not of people, your home address or your school.</li></ul><p class="no">DON'T</p><ul><li>Never chase, stop or confront criminals or strangers.</li><li>Never go out alone at night or to unknown places.</li><li>Never touch glass, needles, chemicals, fire or electricity.</li><li>Never share your address, school or phone number.</li><li>If something is dangerous, step back and tell an adult or call the police.</li></ul><p>18+ missions (crime, rescues, emergencies) do not count for you. Your poll only grows with kid-safe missions.</p>`,'I understand');
+ else if(!me.ack)modal('18+ safety notice',`<p>Some missions can involve real risk. Never put yourself in danger.</p><p>For crimes, accidents and emergencies, call the police or emergency services first. Do not confront anyone.</p><p>Keep other people's faces and private details out of your photos.</p>`,'I understand',()=>{me.ack=true;save()})}
+function askDob(){
+ modal('One more step',`<p>Enter your date of birth. It cannot be changed later. It decides which missions you get.</p><label for="md1">Date of birth</label><input id="md1" type="date" max="${new Date().toISOString().slice(0,10)}"><label><input type="checkbox" id="md2" style="width:auto"> If I am under 18, my parent or guardian knows I use this app</label>`,'Continue');
+ $('mok').onclick=()=>{const d=$('md1').value,a=ageOf(d);
+  if(a===null||a<0){toast('Enter your date of birth');return}
+  if(a<13){$('md').classList.add('hide');me=null;go('landing');toast('You must be 13 or older. Ask a parent to help.');return}
+  if(a<18&&!$('md2').checked){toast('Please confirm your parent or guardian knows');return}
+  me.dob=d;save();$('md').classList.add('hide');go(cur)}}
+
+$('rdob').max=new Date().toISOString().slice(0,10);$('rdob').onchange=()=>{const a=ageOf($('rdob').value);$('rpw').classList.toggle('hide',!(a!==null&&a>=13&&a<18))};
+/* ---------- photo expiry (demo of the 7-day server cleanup) ---------- */
+function purgePhotos(){const lim=Date.now()-7*864e5;let ch=false;Object.values(users).forEach(u=>(u.logs||[]).forEach(l=>{if(!l.t){l.t=Date.now();ch=true}if((l.b||l.a)&&l.t<lim){l.b=l.a=null;l.x=1;ch=true}}));if(ch)save()}
+purgePhotos();
+/* ---------- themes, rewards, emergency ---------- */
+function lum(c){const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255}
+function mix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v*t+B[i]*(1-t)).toString(16).padStart(2,'0')).join('')}
+function applyTheme(){
+ const R=document.documentElement.style,K=['--red','--blue','--bg','--panel','--line','--text','--mute','--onacc','--onb'],t=me&&me.badge?themeOf({badge:me.theme||me.badge}):null;
+ if(!t){K.forEach(k=>R.removeProperty(k));return}
+ let a=lum(t.c1)>.22?t.c1:t.c2,b=a===t.c1?t.c2:t.c1;if(lum(a)<.22)a='#f6d34a';if(lum(b)<.2)b=mix(a,'#ffffff',.5);
+ const s=(k,v)=>R.setProperty(k,v);
+ s('--red',a);s('--blue',b);s('--bg',mix(a,'#070a18',.14));s('--panel',mix(a,'#0e1330',.2));s('--line',mix(a,'#1c2550',.4));s('--text','#eef1ff');s('--mute','#a6afd6');s('--onacc',lum(a)>.6?'#111':'#fff');s('--onb',lum(b)>.6?'#111':'#fff')}
+const GIFTS=['Suit','Cosplay Mask','Card Frame','Wallpaper','Sound Pack','Title','Team Banner','Emote Pack'],ALLH=[];E.forEach(e=>e.h.forEach(x=>ALLH.push(x[0])));
+function rewards(){
+ const u=me,b=$('rv');
+ if(!u.badge){b.innerHTML='<div class="panel"><h3>Rewards locked</h3><p class="mute" style="margin:0">Earn a hero badge to unlock suits, cosplay, themes and more. After that, every 10 extra missions opens a crate with another hero\'s theme.</p></div>';return}
+ u.gifts=u.gifts||[u.badge];const act=u.theme||u.badge,cr=Math.floor((u.extra||0)/10)-(u.opened||0),x=themeOf({badge:u.badge});
+ b.innerHTML=`<div class="panel"><h3>Crates</h3><p class="mute" style="margin:0 0 6px">Extra missions after your badge: ${u.extra||0}. A crate opens every 10.</p><button class="btn wide" id="oc" ${cr>0?'':'disabled'}>Open crate (${Math.max(cr,0)})</button></div>
+ <div class="panel"><h3>Your hero themes</h3><div class="gifts">`+u.gifts.map(n=>{const y=themeOf({badge:n});return `<div class="gift"><div class="emb" style="width:48px">${emb(y.g,y.c1,y.c2)}</div><div>${esc(n)}</div><button class="btn wide" data-eq="${esc(n)}" ${n===act?'disabled':''}>${n===act?'Equipped':'Equip'}</button></div>`}).join('')+`</div><p class="mute" style="margin:8px 0 0">Equip a theme to restyle the whole app and your card.</p></div>
+ <div class="panel"><h3>${esc(u.badge)} gifts</h3><div class="gifts">`+GIFTS.map(g=>`<div class="gift"><div class="emb" style="width:40px">${emb(x.g,x.c1,x.c2)}</div><div>${esc(u.badge)} ${g}</div><span class="tag">Unlocked</span></div>`).join('')+'</div></div>';
+ $('oc').onclick=()=>{const L=ALLH.filter(n=>!u.gifts.includes(n));if(!L.length){toast('All hero themes collected!','fan');return}const n=L[Math.floor(Math.random()*L.length)];u.gifts.push(n);u.opened=(u.opened||0)+1;save();toast('Crate opened: '+n+' theme!','fan');burst();rewards()};
+ b.querySelectorAll('[data-eq]').forEach(e=>e.onclick=()=>{u.theme=e.dataset.eq;save();applyTheme();rewards();toast('Theme equipped: '+u.theme)})}
+const EM={"India":[["All emergencies","112"],["Police","100"],["Ambulance","108"],["Fire","101"],["Women helpline","1091"],["Child helpline","1098"]],"United States":[["All emergencies","911"]],"Canada":[["All emergencies","911"]],"Mexico":[["All emergencies","911"]],"Philippines":[["All emergencies","911"]],"United Kingdom":[["Police, ambulance, fire","999"],["Also works","112"]],"Australia":[["Police, ambulance, fire","000"],["From a mobile","112"]],"Germany":[["Ambulance and fire","112"],["Police","110"]],"France":[["Police","17"],["Ambulance (SAMU)","15"],["Fire","18"],["All emergencies (EU)","112"]],"Spain":[["All emergencies","112"]],"Italy":[["All emergencies","112"],["Police","113"],["Ambulance","118"],["Fire","115"]],"Netherlands":[["All emergencies","112"]],"Sweden":[["All emergencies","112"]],"Russia":[["All emergencies","112"],["Police","102"],["Ambulance","103"],["Fire","101"]],"Turkey":[["All emergencies","112"]],"Brazil":[["Police","190"],["Ambulance","192"],["Fire","193"]],"Argentina":[["Police","911"],["Ambulance","107"],["Fire","100"]],"Japan":[["Police","110"],["Fire and ambulance","119"]],"South Korea":[["Police","112"],["Fire and ambulance","119"]],"China":[["Police","110"],["Ambulance","120"],["Fire","119"]],"Singapore":[["Police","999"],["Ambulance and fire","995"]],"Indonesia":[["All emergencies","112"],["Police","110"]],"Pakistan":[["Police","15"],["Rescue and ambulance","1122"]],"Bangladesh":[["All emergencies","999"]],"Nepal":[["Police","100"],["Ambulance","102"],["Fire","101"]],"Sri Lanka":[["Police","119"],["Ambulance","1990"]],"UAE":[["Police","999"],["Ambulance","998"],["Fire","997"]],"Saudi Arabia":[["Police","999"],["Ambulance","997"],["Civil defense","998"]],"Egypt":[["Police","122"],["Ambulance","123"],["Fire","180"]],"Nigeria":[["All emergencies","112"]],"Kenya":[["Police, ambulance, fire","999"],["Also works","112"]],"South Africa":[["Police","10111"],["Ambulance","10177"],["From a mobile","112"]]};
+$('sc').innerHTML=COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+function sos(){const L=EM[$('sc').value]||[["Emergency (works on most mobile networks)","112"]];$('sl').innerHTML=L.map(x=>`<div class="em"><span>${esc(x[0])}</span><a class="call" href="tel:${x[1]}">${x[1]}</a></div>`).join('')}
+$('sc').onchange=sos;$('sosb').onclick=()=>go('sos');
+/* ---------- retro sound & effects ---------- */
+let AC=null,snd=true;try{snd=localStorage.getItem('ias_snd')!=='0'}catch(e){}
+function tone(f,d,t,v,w,sl){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+(w||0);o.type=t||'square';o.frequency.setValueAtTime(f,t0);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t0+d);g.gain.setValueAtTime(v||.05,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
+const SFX={click:()=>tone(660,.06,'square',.04),ok:()=>{tone(523,.09,'square',.05);tone(659,.09,'square',.05,.09);tone(784,.14,'square',.05,.18)},err:()=>tone(160,.22,'sawtooth',.06,0,70),fan:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.14,'square',.05,i*.12)),pin:()=>tone(880,.06,'square',.04,0,1320)};
+function sfx(n){if(SFX[n])SFX[n]()}
+function burst(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const cols=['#e62429','#f6d34a','#2f6bff','#35d49a','#ffffff'];
+ for(let i=0;i<36;i++){const e=document.createElement('i'),a=Math.random()*Math.PI*2,r=80+Math.random()*180;
+  e.style.cssText='position:fixed;left:50%;top:40%;width:9px;height:9px;border:2px solid #000;z-index:98;pointer-events:none;background:'+cols[i%5];
+  document.body.appendChild(e);
+  e.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+120}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>e.remove()}}
+function updSnd(){$('snd').classList.toggle('on',snd);$('snd').setAttribute('aria-pressed',snd)}
+$('snd').onclick=e=>{e.stopPropagation();snd=!snd;try{localStorage.setItem('ias_snd',snd?'1':'0')}catch(x){}updSnd();sfx('click')};updSnd();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='snd'&&!b.classList.contains('pin'))sfx('click')});
+$('v-map').addEventListener('gesturestart',e=>e.preventDefault());
+
+go('landing');
+
+</script>
+</body>
+</html>
