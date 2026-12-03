@@ -1,0 +1,12 @@
+name: Photo cleanup and keep-alive
+on:
+  schedule:
+    - cron: '0 3 * * *'      # once a day; also keeps the free Supabase project from pausing
+  workflow_dispatch:
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/cleanup-photos" \
+            -H "Authorization: Bearer ${{ secrets.CLEANUP_SECRET }}"
